@@ -1,5 +1,5 @@
 # Simple Http Web Server in Linux using C/C++ from Scratch
-In this tutorial, we will demonstrate how to build a http web server from scratch without using any third party library. Please go through a good reading resource first: 
+In this tutorial, we will demonstrate how to build a http web server from scratch without using any third party library. Please go through the reading resources first: 
 [Medium link](https://medium.com/from-the-scratch/http-server-what-do-you-need-to-know-to-build-a-simple-http-server-from-scratch-d1ef8945e4fa)
 , or you can read from the pdf version provided in this tutorial (
 [pdf link](https://github.com/Dungyichao/http_server/blob/master/doc/HTTP%20Server_%20Everything%20you%20need%20to%20know%20to%20Build%20a%20simple%20HTTP%20server%20from%20scratch_pdf2.pdf)
@@ -30,7 +30,7 @@ In this tutorial, we will demonstrate how to build a http web server from scratc
     * 7.2 [Bonus: Bingo Game](https://github.com/Dungyichao/http_server/tree/master#72-bonus-bingo-game)
 
 # 1. Basic Knowledge <br />
-In the internet world, there is always a server who can serve multiple clients. For example, Google, Netflix, Facebook... and so on are servers. People like us are client and we can use web browser (Chrome, Edge, Opera, Firefox....) to communicate with servers. <br />
+In the internet world, there is always a server which can serve multiple clients. For example, Google, Netflix, Facebook... and so on are servers. People like us are client and we can use web browser (Chrome, Edge, Opera, Firefox....) to communicate with servers. <br />
 
 <p align="center">
 <img src="/img/server-client-role.JPG" height="100%" width="100%">  
@@ -38,7 +38,7 @@ In the internet world, there is always a server who can serve multiple clients. 
 
 You can make a web server at your home and use your own laptop to access the server through LAN which stands for Local Area Network (having a Wi-Fi router can create a LAN at your home). However, if your html file includes some resources in WAN (Wide Area Network), then you need to be able to access the internet for displaying your html correctly.
 
-What you need is at least one PC or laptop (acts as server) running in Linux (
+What you need is at least one PC or laptop (which acts as the server) running in Linux (
 [Ubuntu](https://ubuntu.com/desktop)
 or Debian) which should connect to the router. You can use cell phone as a client.  
 
@@ -90,7 +90,7 @@ I made this website (hosted on
 </p>
 
 ## 2.2 Process Elements
-The following image is basically what we are going to implement in the code. We obmit some initialization part which was mentioned in the Meduim article (
+The following image is basically what we are going to implement in the code. We submit some initialization part which was mentioned in the Medium article (
 [link](https://medium.com/from-the-scratch/http-server-what-do-you-need-to-know-to-build-a-simple-http-server-from-scratch-d1ef8945e4fa)
 ), however, you can still find it in our code.
 <br />
@@ -99,12 +99,12 @@ The following image is basically what we are going to implement in the code. We 
 <img src="/img/process_element1.jpg" height="90%" width="90%">  
 </p>
 
-The story is, the server keep listening any message it received, then we need to analyze what the useful information in the message by parsing it. The useful information we care about is the file name (with path) and file extension. The server then open the file according to the path and put the content of the file into a reply-message which we will later send to the client. Before sending the reply-message, we should first tell the client what kind of file content type we are going to send, maybe image file (.jpg, .png, ...) or txt file (.html, .doc, ...) and so on (refer to https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types), then we can send the reply-message (content of file) to the client. 
+The story is, the server keeps listening for messages, once it receives the request, then we need to analyze the useful information in the request message by parsing it. The useful information we care about is the file name (with path) and file extension. The server then opens the file according to the path and put the content of the file into a reply-message which we will later send to the client. Before sending the reply-message, we should first tell the client what kind of file content type we are going to send, maybe image file (.jpg, .png, ...) or txt file (.html, .doc, ...) and so on (refer to https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types), then we can send the reply-message (content of file) to the client. 
 
 # 3. Implement the Code
 The overall code can be viewed from the following link: https://github.com/Dungyichao/http_server/blob/master/src/helloworld.cpp
 
-After running the code, and then enter the ip address and port number in the web browser, you will see the following animation in your terminal
+After running the code, and then entering the ip address and port number in the web browser, you will see the following animation in your terminal
 <p align="center">
 <img src="/img/runcode.gif" height="90%" width="90%">  
 </p>
@@ -154,7 +154,7 @@ char* parse(char line[], const char symbol[])
 ## 3.3 Classify the Request 
 In 
 [section 2.2 Process Element](https://github.com/Dungyichao/http_server#22-process-elements)
- we mention that we need to tell the client what kind of content we are going to send in. The classification is just a bunch of <b>if else</b> logic detemination according to the file extension from the <b>parsed</b> information (section 3.2). I just list the partial code in the following to give you some concept.
+ we mention that we need to tell the client what kind of content we are going to send in. The classification is just a bunch of <b>if else</b> logic determination according to the file extension from the <b>parsed</b> information (section 3.2). I just list the partial code in the following to give you some concept.
  
  ```c++
  if(strlen(parse_string) <= 1){
@@ -293,7 +293,7 @@ Here we list out some common file extension and their MIME Type.
 </p>
  
 ## 3.4 Reply to the Client
-The following function first send notification message to the client and let it knows what kind of content we are going to send (section 3.3). We then open the file using ```open``` and retrieve information of the file (not the content) using ```fstat``` and store in ```stat object```. Lastly, we read the file content and send the content using ```sendfile```. Because some file might be too large to send in one message, thus, we need to send the content pices by pices (size = block_size).
+The following function first send notification message to the client and let it knows what kind of content we are going to send (section 3.3). We then open the file using ```open``` and retrieve information of the file (not the content) using ```fstat``` and store in ```stat object```. Lastly, we read the file content and send the content using ```sendfile```. Because some file might be too large to send in one message, thus, we need to send the content piece by piece (size = block_size).
 
 ```c++
 int send_message(int fd, char image_path[], char head[]){
@@ -357,7 +357,7 @@ You might not familiar with the above command, so the following link may help yo
 ## 3.5 Create Child Process to Handle Clients
 In a real world server, we are not going to reply all connected client with only one process. Our server program will not have good performance when multiple clients connecting to us at once. So we will create child process whenever new client connected. Please read the tutorial [link](https://www.linuxhowtos.org/C_C++/socket.htm) ([PDF](https://github.com/Dungyichao/http_server/blob/master/doc/Sockets%20Tutorial.pdf)) - Enhancements to the server code part. 
 
-We modifiy a little bit code from the tutorial link. Please see the following. We only shows the while loop part.
+We modify a little bit code from the tutorial link. Please see the following. We only shows the while loop part.
 ```c++
 while (1)
  {
@@ -390,7 +390,7 @@ while (1)
 ```
 
 # 4. Summary
-This is a simple, experimental but functional Ubuntu web server. Some error protection method not included. Any advise are welcome. I also want to implment a <b>webcam</b> server sending real-time streaming. 
+This is a simple, experimental but functional Ubuntu web server. Some error protection method not included. Any advise are welcome. I also want to implement a <b>webcam</b> server sending real-time streaming. 
 
 Is there a simple way? Yes, you can use <b>```Node.js```</b> which is a JavaScript runtime environment where you can build a simple web server in about 60 lines of code. (Youtube Node.js Crash Course: https://www.youtube.com/watch?v=fBNz5xF-Kx4)
 ```javascript
@@ -488,7 +488,7 @@ Reference link: <br />
 https://www.cloudflare.com/learning/video/what-is-http-live-streaming/ <br />
 https://www.dacast.com/blog/hls-streaming-protocol/
 
-Streaming is a way of delivering visual and audio media to users over the Internet. It works by continually sending the media file to a user's device a little bit at a time instead of all at once. With streaming over HTTP, the standard request-response pattern does not apply. <b>The connection between client and server remains open for the duration of the stream</b>, and the server pushes video data to the client so that the client does not have to request every segment of video data. HLS use TCP (more reliable) rather than UDP (more faster) as trasport protocols. 
+Streaming is a way of delivering visual and audio media to users over the Internet. It works by continually sending the media file to a user's device a little bit at a time instead of all at once. With streaming over HTTP, the standard request-response pattern does not apply. <b>The connection between client and server remains open for the duration of the stream</b>, and the server pushes video data to the client so that the client does not have to request every segment of video data. HLS use TCP (more reliable) rather than UDP (more faster) as transport protocols. 
 
 First, the HLS protocol chops up MP4 video content into short (10-second) chunks with the .ts file extension (MPEG2 Transport Stream). Next, an HTTP server stores those streams, and HTTP delivers these short clips to viewers on their devices. Some software server creates an M3U8 playlist file (e.g. manifest file) that serves as an index for the video chunks. Some .m3u8 and .ts information can be found in the following link [link1](https://nagendrabandi.com/download-m3u8ts-file/#:~:text=A%20M3U8%20stands%20for%20MP3,Flash%20video%20format%20(flv).&text=ts%20files%20are%20referenced%20in,M3U8%20playlist%20file%20index)([PDF](https://github.com/Dungyichao/http_server/blob/master/doc/How%20to%20download%20a%20m3u8.pdf)), [link2](https://datatracker.ietf.org/doc/html/rfc8216)
 
@@ -587,7 +587,7 @@ The following table shows how your configuration would affect the streaming late
 </table>
 </p>
 
-Segment_time means how long the .ts file (video length). Segment_wrap means how many .ts file will be kept. Segment_List_Size means how many .ts records will be kept in the .m3u8 which will affact client playback. Segment_wrap should be larger or equal to Segment_List_Size.
+Segment_time means how long the .ts file (video length). Segment_wrap means how many .ts file will be kept. Segment_List_Size means how many .ts records will be kept in the .m3u8 which will affect client playback. Segment_wrap should be larger or equal to Segment_List_Size.
 
 Make it executable:
 ```bash
@@ -627,7 +627,7 @@ Find the PID (raspivid task)
 $sudo kill -9 <pid>
 ```
 ## 5.2 MJPEG
-HLS is not a good idea for real-time streaming robot project. The latency is not acceptable if you try to remote control your robot. Therefore, we need someting more real time. MJPEG should be able to meet our requirement. MJPEG is mearly a series of JPEG files. A great open source project using C language called streamEye([link](https://github.com/ccrisan/streameye), [backup](https://github.com/Dungyichao/http_server/blob/master/Project/simple_streameye/streameye-master.zip)), and an online tutorial using Python language ([link](https://randomnerdtutorials.com/video-streaming-with-raspberry-pi-camera/), [PDF](https://github.com/Dungyichao/http_server/blob/master/doc/Tutorial%20-%20Video%20Streaming%20with%20Raspberry%20Pi%20Camera.pdf))  are a good starting point. The following project is based on these two online source.
+HLS is not a good idea for real-time streaming robot project. The latency is not acceptable if you try to remote control your robot. Therefore, we need something more real time. MJPEG should be able to meet our requirement. MJPEG is merely a series of JPEG files. A great open source project using C language called streamEye([link](https://github.com/ccrisan/streameye), [backup](https://github.com/Dungyichao/http_server/blob/master/Project/simple_streameye/streameye-master.zip)), and an online tutorial using Python language ([link](https://randomnerdtutorials.com/video-streaming-with-raspberry-pi-camera/), [PDF](https://github.com/Dungyichao/http_server/blob/master/doc/Tutorial%20-%20Video%20Streaming%20with%20Raspberry%20Pi%20Camera.pdf))  are a good starting point. The following project is based on these two online source.
 
 ### 5.2.1 MJPEG Streaming Project
 Let's take a look at the system structure of StreamEye. Python will be used to capture JPEG image file, and then output to StreamEye.o for further processing, and then act as a http server waiting client to connect and reply with a series of JPEG data.
@@ -637,7 +637,7 @@ Let's take a look at the system structure of StreamEye. Python will be used to c
 I modify the Python, and C code from StreamEye and make it more simpler (less user option, less function) so that we can have a better understanding of the concept.<br />
 <br />
 
-Please go to Project folder ([link](https://github.com/Dungyichao/http_server/tree/master/Project/simple_streameye)) and download ```rasp_test.py``` and ```test001.c``` and put in whatever your project folder in rasperrypi. Use Geany to open test001.c, click on Set Build Command ([reference](https://wiki.geany.org/howtos/configurebuildmenu)) and input like the following
+Please go to Project folder ([link](https://github.com/Dungyichao/http_server/tree/master/Project/simple_streameye)) and download ```rasp_test.py``` and ```test001.c``` and put in whatever your project folder in raspberry pi. Use Geany to open test001.c, click on Set Build Command ([reference](https://wiki.geany.org/howtos/configurebuildmenu)) and input like the following
 <p align="center">
 <img src="/img/set_build_command.JPG" height="50%" width="50%">  
 </p>
@@ -647,16 +647,16 @@ Click on build. After successfully building the c code, open command prompt, cd 
 $ python rasp_test.py | ./test001
 ```
 
-Notice that, in test001.c, we've defined the port to 8084, so you can now open web broswer on other PC (in the same network as raspberrypi) and enter address. In my case, my raspberrypi IP is 172.16.216.206, so I put 172.16.216.206:8084 in my web browser to see the stream. 
+Notice that, in test001.c, we've defined the port to 8084, so you can now open web browser on other PC (in the same network as raspberry pi) and enter address. In my case, my raspberry pi IP is 172.16.216.206, so I put 172.16.216.206:8084 in my web browser to see the stream. 
 
 
 <p align="center">
 <img src="/img/mjpeg-stream.gif" height="90%" width="90%">  
 </p>
-In above GIF, the raspberrypi is connected to WIFI while my PC is wired connect to network hub.<br />
+In above GIF, the raspberry pi is connected to WIFI while my PC is wired connect to network hub.<br />
 <br />
 
-If you have other web server servering an index.html which web page contain the MJPEG streaming, you can put the following html tag inside the index.html. 
+If you have other web server serving an index.html, which contains the MJPEG streaming, you can put the following html tag inside the index.html. 
 ```html
 <img src="http://172.16.216.206:8084/stream.mjpg" width="320" height="240">
 ```
